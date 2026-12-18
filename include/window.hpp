@@ -39,9 +39,6 @@ public:
         // GetSurface(); //in some systems it is also required to intially create the window surface 
         
 
-        const SDL_PixelFormatDetails * Fmt{
-            SDL_GetPixelFormatDetails(GetSurface()->format)
-        };
 
         // uint32 Red{SDL_MapRGBA(
         //     Fmt,
@@ -58,14 +55,23 @@ public:
         //     std::cout<<"Alpha is not supported by the pixel format\n";
         // }
 
+        
+    }
+
+    void Render(){
+
+        const SDL_PixelFormatDetails * Fmt{
+            SDL_GetPixelFormatDetails(GetSurface()->format)
+        };
+
         SDL_FillSurfaceRect(
             GetSurface(),
             nullptr,
             SDL_MapRGB(Fmt,nullptr,50,50,50)
         );
         SDL_UpdateWindowSurface(SDLWindow);
-    }
 
+    }
     SDL_Surface* GetSurface()const{
         return SDL_GetWindowSurface(SDLWindow);
     }
