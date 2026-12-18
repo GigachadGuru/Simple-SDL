@@ -59,7 +59,6 @@ public:
     }
 
     void Render(){
-
         const SDL_PixelFormatDetails * Fmt{
             SDL_GetPixelFormatDetails(GetSurface()->format)
         };
@@ -69,9 +68,12 @@ public:
             nullptr,
             SDL_MapRGB(Fmt,nullptr,50,50,50)
         );
-        SDL_UpdateWindowSurface(SDLWindow);
-
     }
+
+    void Update(){
+        SDL_UpdateWindowSurface(SDLWindow);
+    }
+    
     SDL_Surface* GetSurface()const{
         return SDL_GetWindowSurface(SDLWindow);
     }
